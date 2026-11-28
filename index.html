@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockPro - Stock Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">📦 Stock<span>Pro</span></div>
+    <button id="themeBtn" title="Toggle theme">🌙</button>
+  </header>
+
+  <main>
+    <section class="cards">
+      <div class="card"><p>Total Products</p><h2 id="sProducts">0</h2></div>
+      <div class="card"><p>Total Units</p><h2 id="sUnits">0</h2></div>
+      <div class="card"><p>Stock Value</p><h2 id="sValue">₹0</h2></div>
+      <div class="card warn"><p>Low Stock</p><h2 id="sLow">0</h2></div>
+      <div class="card danger"><p>Out of Stock</p><h2 id="sOut">0</h2></div>
+    </section>
+
+    <section class="toolbar">
+      <input type="text" id="search" placeholder="🔍 Search product or SKU...">
+      <select id="filterCat"><option value="all">All Categories</option></select>
+      <select id="filterStatus">
+        <option value="all">All Status</option>
+        <option value="in">In Stock</option>
+        <option value="low">Low Stock</option>
+        <option value="out">Out of Stock</option>
+      </select>
+      <button class="btn secondary" id="exportBtn">⬇ Export CSV</button>
+      <button class="btn" id="addBtn">+ Add Product</button>
+    </section>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>SKU</th><th>Product</th><th>Category</th><th>Price</th>
+            <th>Quantity</th><th>Status</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <p id="empty" class="empty" hidden>No products found.</p>
+    </div>
+  </main>
+
+  <!-- Add / Edit Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <h3 id="modalTitle">Add Product</h3>
+      <input type="hidden" id="pid">
+      <label>Product Name<input type="text" id="pname"></label>
+      <label>SKU<input type="text" id="psku"></label>
+      <label>Category<input type="text" id="pcat" list="catList"></label>
+      <datalist id="catList"></datalist>
+      <div class="row">
+        <label>Price (₹)<input type="number" id="pprice" min="0"></label>
+        <label>Quantity<input type="number" id="pqty" min="0"></label>
+        <label>Min Level<input type="number" id="pmin" min="0" value="10"></label>
+      </div>
+      <div class="modal-actions">
+        <button class="btn secondary" id="cancelBtn">Cancel</button>
+        <button class="btn" id="saveBtn">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
